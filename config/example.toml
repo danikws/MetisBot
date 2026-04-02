@@ -1,0 +1,51 @@
+[wallet]
+keypair_path = "/absolute/path/to/searcher.json"
+
+[rpc]
+url = "http://127.0.0.1:8899"
+commitment = "confirmed"
+request_timeout_ms = 1500
+
+[metis]
+base_url = "http://127.0.0.1:8080"
+request_timeout_ms = 1200
+
+[jito]
+block_engine_url = "https://mainnet.block-engine.jito.wtf"
+request_timeout_ms = 1200
+tip_lamports = 200000
+
+[strategy]
+scan_interval_ms = 1200
+min_profit_raw = 50000
+slippage_bps = 30
+restrict_intermediate_tokens = true
+instruction_version = "V2"
+only_direct_routes = false
+max_accounts = 32
+max_price_impact_bps = 80
+quote_cost_buffer_raw = 250000
+
+[[strategy.pairs]]
+name = "SOL-USDC"
+base_mint = "So11111111111111111111111111111111111111112"
+quote_mint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+trade_amounts = [10000000, 25000000, 50000000]
+
+[execution]
+compute_unit_price_micro_lamports = 50000
+dynamic_compute_unit_limit = true
+use_shared_accounts = true
+wrap_and_unwrap_sol = true
+skip_user_accounts_rpc_calls = true
+bundle_status_timeout_ms = 20000
+bundle_status_poll_interval_ms = 500
+
+[risk]
+min_sol_reserve_lamports = 10000000
+max_consecutive_failures = 5
+max_inflight_bundles = 1
+
+[observability]
+log_filter = "info,hyper_util=warn,reqwest=warn,solana_client=warn"
+json_logs = false
